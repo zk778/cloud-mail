@@ -122,6 +122,9 @@ jobs:
 
           sed -i "s|\${NAME}|${NAME}|g" "$CONFIG_FILE"
           sed -i "s|\${CUSTOM_DOMAIN}|${CUSTOM_DOMAIN}|g" "$CONFIG_FILE"
+          if [ -n "$CUSTOM_DOMAIN" ] && ! grep -q "pattern = \"${CUSTOM_DOMAIN}\"" "$CONFIG_FILE"; then
+            printf '\n[[routes]]\npattern = "%s"\ncustom_domain = true\n' "$CUSTOM_DOMAIN" >> "$CONFIG_FILE"
+          fi
           printf '\n[[routes]]\npattern = "mail.xiaokangzai.me"\ncustom_domain = true\n\n[[routes]]\npattern = "mail.xiaokangzi.com"\ncustom_domain = true\n' >> "$CONFIG_FILE"
           sed -i "s|\"\${DOMAIN}\"|${DOMAIN}|g" "$CONFIG_FILE"
           sed -i "s|\${ADMIN}|${ADMIN}|g" "$CONFIG_FILE"
